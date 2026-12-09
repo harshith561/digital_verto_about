@@ -53,8 +53,8 @@ body {
 /* Subtle Architectural Grid Background */
 .dv-about-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(0, 177, 175, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 177, 175, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 177, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 177, 175, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -235,15 +235,21 @@ body {
 }
 
 .dv-about-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(61, 224, 221, 0.65);
-  box-shadow: 0 22px 44px -14px rgba(0, 177, 175, 0.28);
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--dv-about-aqua);
+  box-shadow:
+    0 24px 48px -10px rgba(0, 177, 175, 0.45),
+    0 0 28px 2px rgba(61, 224, 221, 0.25);
 }
 
 /* Enhanced Pillar Card Hover Sheen, Accent Bar & Icon Motion */
 .dv-about-pillar-card {
   position: relative;
   overflow: hidden;
+  transition:
+    transform 0.45s var(--dv-about-ease),
+    border-color 0.45s var(--dv-about-ease),
+    box-shadow 0.45s var(--dv-about-ease);
 }
 
 .dv-about-pillar-card::after {
@@ -262,12 +268,6 @@ body {
   transform: skewX(-20deg);
   transition: left 0.8s var(--dv-about-ease);
   pointer-events: none;
-}
-
-.dv-about-pillar-card:hover {
-  transform: translateY(-10px);
-  border-color: var(--dv-about-aqua);
-  box-shadow: 0 28px 58px -14px rgba(0, 177, 175, 0.48);
 }
 
 .dv-about-pillar-card:hover::after {
@@ -317,8 +317,8 @@ body {
 }
 
 .dv-about-card-light {
-  border: 1px solid rgba(0, 177, 175, 0.22);
-  box-shadow: 0 10px 28px -18px rgba(35, 31, 32, 0.14);
+  border: 1px solid rgba(0, 177, 175, 0.24);
+  box-shadow: 0 10px 28px -14px rgba(35, 31, 32, 0.14);
   transition:
     transform 0.45s var(--dv-about-ease),
     border-color 0.45s var(--dv-about-ease),
@@ -326,9 +326,21 @@ body {
 }
 
 .dv-about-card-light:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px) scale(1.02);
   border-color: var(--dv-about-iris);
-  box-shadow: 0 20px 38px -16px rgba(0, 177, 175, 0.26);
+  box-shadow:
+    0 22px 46px -8px rgba(0, 177, 175, 0.42),
+    0 0 26px 2px rgba(61, 224, 221, 0.24),
+    0 10px 24px -10px rgba(13, 16, 16, 0.16);
+}
+
+.dv-about-pillar-card:hover {
+  transform: translateY(-8px) scale(1.025);
+  border-color: var(--dv-about-iris);
+  box-shadow:
+    0 26px 54px -10px rgba(0, 177, 175, 0.5),
+    0 0 32px 2px rgba(61, 224, 221, 0.3),
+    0 12px 28px -12px rgba(13, 16, 16, 0.22);
 }
 
 /* Image Transitions: Subtle Grayscale-to-Colour & Gentle Zoom */
@@ -365,7 +377,7 @@ body {
 .dv-about-light-section-bg {
   background-color: #ffffff;
   background-image:
-    radial-gradient(rgba(0, 177, 175, 0.16) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(0, 177, 175, 0.17) 1.3px, transparent 1.3px),
     linear-gradient(135deg, #ffffff 0%, #f4fbfb 55%, #eaf7f7 100%);
   background-size: 28px 28px, 100% 100%;
 }
@@ -373,8 +385,8 @@ body {
 .dv-about-light-grid-bg {
   background-color: #ffffff;
   background-image:
-    linear-gradient(to right, rgba(0, 177, 175, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 177, 175, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 177, 175, 0.068) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 177, 175, 0.068) 1px, transparent 1px),
     linear-gradient(150deg, #ffffff 0%, #f5fbfb 60%, #ecf8f8 100%);
   background-size: 52px 52px, 52px 52px, 100% 100%;
 }
@@ -591,12 +603,12 @@ body {
 }
 
 .dv-about-process-step:hover .dv-about-process-card {
-  transform: translateY(-6px);
+  transform: translateY(-6px) scale(1.02);
   background-color: #141818;
-  border-color: rgba(61, 224, 221, 0.65);
+  border-color: var(--dv-about-aqua);
   box-shadow:
-    0 22px 44px -14px rgba(0, 0, 0, 0.65),
-    0 0 28px -6px rgba(0, 177, 175, 0.35);
+    0 24px 48px -10px rgba(0, 0, 0, 0.72),
+    0 0 32px 2px rgba(0, 177, 175, 0.45);
 }
 
 .dv-about-process-dash {
@@ -847,21 +859,28 @@ body {
 
 /* Section 09 – FAQ Smooth Card Accordion */
 .dv-about-faq-item {
-  border: 1px solid rgba(0, 177, 175, 0.2);
+  border: 1px solid rgba(35, 31, 32, 0.12);
   box-shadow: 0 8px 24px -14px rgba(13, 16, 16, 0.14);
+  transform-origin: center center;
   transition:
     border-color 0.35s var(--dv-about-ease),
-    box-shadow 0.35s var(--dv-about-ease),
-    transform 0.35s var(--dv-about-ease);
+    transform 0.38s var(--dv-about-ease);
 }
 
-.dv-about-faq-item:hover {
-  border-color: rgba(0, 177, 175, 0.45);
+.dv-about-faq-item.dv-about-pillar-card::after {
+  display: none;
+}
+
+.dv-about-faq-item:hover,
+.dv-about-faq-item.dv-about-reveal-visible:hover {
+  border-color: rgba(35, 31, 32, 0.22);
+  box-shadow: 0 8px 24px -14px rgba(13, 16, 16, 0.16);
+  transform: translateY(-4px) scale(1.028);
 }
 
 .dv-about-faq-item[data-dv-open="true"] {
-  border-color: var(--dv-about-iris);
-  box-shadow: 0 18px 36px -18px rgba(0, 177, 175, 0.32);
+  border-color: rgba(35, 31, 32, 0.22);
+  box-shadow: 0 8px 24px -14px rgba(13, 16, 16, 0.16);
 }
 
 .dv-about-faq-panel {
@@ -951,6 +970,7 @@ body {
   .dv-about-carousel-meta-fade,
   .dv-about-carousel-dot,
   .dv-about-faq-panel,
+  .dv-about-faq-item,
   .dv-about-faq-icon {
     transition: none !important;
     animation: none !important;
@@ -962,6 +982,8 @@ body {
   .dv-about-pillar-card:hover .dv-about-pillar-icon,
   .dv-about-pillar-card:hover .dv-about-pillar-arrow,
   .dv-about-card-light:hover,
+  .dv-about-faq-item:hover,
+  .dv-about-faq-item.dv-about-reveal-visible:hover,
   .dv-about-img-wrap:hover .dv-about-img,
   .dv-about-img-wrap:hover .dv-about-photo,
   .dv-about-link-group:hover .dv-about-ceo-img,
